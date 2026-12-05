@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState } from "react";
+import { Link } from "react-router-dom";
 
 function StudentCard(props) {
   // État local pour afficher ou masquer les coordonnées de chaque étudiant indépendamment
@@ -13,9 +14,9 @@ function StudentCard(props) {
   return (
     <div className="card">
       <div className="avatar-container">
-        <img 
-          src={props.img} 
-          alt={`Photo de ${props.prenom}`} 
+        <img
+          src={props.img}
+          alt={`Photo de ${props.prenom}`}
           className="avatar"
         />
       </div>
@@ -27,7 +28,15 @@ function StudentCard(props) {
 
       {/* Affichage conditionnel des coordonnées avec && */}
       {coordonneesVisible && (
-        <div className="coordonnees-section" style={{ margin: "10px 0", padding: "8px", background: "#f8f9fa", borderRadius: "5px" }}>
+        <div
+          className="coordonnees-section"
+          style={{
+            margin: "10px 0",
+            padding: "8px",
+            background: "#f8f9fa",
+            borderRadius: "5px",
+          }}
+        >
           <p className="card-item">
             <strong>Email :</strong> {props.Email}
           </p>
@@ -50,32 +59,87 @@ function StudentCard(props) {
         <strong>Ville :</strong> {ville}
       </p>
 
-      <div className="card-actions" style={{ display: "flex", flexDirection: "column", gap: "8px", marginTop: "15px" }}>
-        {/* Bouton Afficher / Masquer */}
-        <button 
-          onClick={basculerCoordonnees} 
-          style={{ padding: "8px", cursor: "pointer", background: "#64748b", color: "#fff", border: "none", borderRadius: "5px" }}
+      <div
+        className="card-actions"
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "8px",
+          marginTop: "15px",
+        }}
+      >
+        {/* Lien vers la page détails */}
+        <Link
+          to={`/etudiants/${props.id}`}
+          style={{
+            textAlign: "center",
+            padding: "8px",
+            background: "#2563eb",
+            color: "#fff",
+            textDecoration: "none",
+            borderRadius: "5px",
+          }}
         >
-          {coordonneesVisible ? 'Masquer les coordonnées' : 'Afficher les coordonnées'}
+          Voir détails
+        </Link>
+
+        {/* Bouton Afficher / Masquer */}
+        <button
+          onClick={basculerCoordonnees}
+          style={{
+            padding: "8px",
+            cursor: "pointer",
+            background: "#64748b",
+            color: "#fff",
+            border: "none",
+            borderRadius: "5px",
+          }}
+        >
+          {coordonneesVisible
+            ? "Masquer les coordonnées"
+            : "Afficher les coordonnées"}
         </button>
 
-        <a 
-          href={`mailto:${props.Email}`} 
-          style={{ textAlign: "center", padding: "8px", background: "#0d9488", color: "#fff", textDecoration: "none", borderRadius: "5px" }}
+        <a
+          href={`mailto:${props.Email}`}
+          style={{
+            textAlign: "center",
+            padding: "8px",
+            background: "#0d9488",
+            color: "#fff",
+            textDecoration: "none",
+            borderRadius: "5px",
+          }}
         >
           Contacter
         </a>
 
         <div style={{ display: "flex", gap: "8px" }}>
-          <button 
-            onClick={() => props.onModifier(props.id)} 
-            style={{ flex: 1, padding: "8px", background: "#f59e0b", color: "#fff", border: "none", borderRadius: "5px", cursor: "pointer" }}
+          <button
+            onClick={() => props.onModifier(props.id)}
+            style={{
+              flex: 1,
+              padding: "8px",
+              background: "#f59e0b",
+              color: "#fff",
+              border: "none",
+              borderRadius: "5px",
+              cursor: "pointer",
+            }}
           >
             Modifier
           </button>
-          <button 
-            onClick={() => props.onSupprimer(props.id)} 
-            style={{ flex: 1, padding: "8px", background: "#dc2626", color: "#fff", border: "none", borderRadius: "5px", cursor: "pointer" }}
+          <button
+            onClick={() => props.onSupprimer(props.id)}
+            style={{
+              flex: 1,
+              padding: "8px",
+              background: "#dc2626",
+              color: "#fff",
+              border: "none",
+              borderRadius: "5px",
+              cursor: "pointer",
+            }}
           >
             Supprimer
           </button>
